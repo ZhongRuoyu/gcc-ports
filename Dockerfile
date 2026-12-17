@@ -14,7 +14,7 @@ RUN set -ex; \
   ; \
   rm -r /var/lib/apt/lists/*; \
   \
-  curl -fL "https://ftp.gnu.org/gnu/binutils/binutils-$BINUTILS_VERSION.tar.xz" -o 'binutils.tar.xz'; \
+  curl -fL "https://ftp.gnu.org/gnu/binutils/binutils-$BINUTILS_VERSION.tar.xz" --connect-timeout 30 -o 'binutils.tar.xz'; \
   echo "${BINUTILS_SHA256}  binutils.tar.xz" | sha256sum -c; \
   mkdir -p /usr/src/binutils; \
   tar -xf binutils.tar.xz -C /usr/src/binutils --strip-components=1; \
@@ -81,7 +81,9 @@ RUN set -ex; \
     local fetch="$1"; shift; \
     local file="$1"; shift; \
     for mirror in $GCC_MIRRORS; do \
-      if curl -fL "$mirror/$fetch" -o "$file"; then \
+      # add connect-timeout: default 60
+      # https://curl.se/docs/manpage.html#--connect-timeout
+      if curl -fL "$mirror/$fetch" --connect-timeout 30 -o "$file"; then \
         return 0; \
       fi; \
     done; \
@@ -111,7 +113,8 @@ RUN set -ex; \
   \
 # explicitly update autoconf config.guess and config.sub so they support more arches/libcs
   for f in config.guess config.sub; do \
-    wget -O "$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb"; \
+    # these files are small, so the default 900 second timeout is excessive
+    wget --timeout 30 -O "$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb"; \
 # find any more (shallow) copies of the file we grabbed and update them too
     find -mindepth 2 -name "$f" -exec cp -v "$f" '{}' ';'; \
   done; \
@@ -146,7 +149,7 @@ RUN set -ex; \
     [ "$GCC_VERSION_MAJOR" -eq 14 -a "$GCC_VERSION_MINOR" -lt 4 ] || \
     [ "$GCC_VERSION_MAJOR" -eq 13 -a "$GCC_VERSION_MINOR" -lt 5 ] || \
     [ "$GCC_VERSION_MAJOR" -eq 12 ]; then \
-    curl -fL "https://gcc.gnu.org/git/?p=gcc.git;a=patch;h=1789c57dc97ea2f9819ef89e28bf17208b6208e7" | patch -p1; \
+    curl -fL "https://gcc.gnu.org/git/?p=gcc.git;a=patch;h=1789c57dc97ea2f9819ef89e28bf17208b6208e7" --connect-timeout 30 | patch -p1; \
   fi; \
 # [sanitizer_common] Remove reference to obsolete termio ioctls (#138822)
 # https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=dbe0ba6c90d53229613c7eb3f476580ae1b9aae1
@@ -156,7 +159,7 @@ RUN set -ex; \
     [ "$GCC_VERSION_MAJOR" -eq 14 -a "$GCC_VERSION_MINOR" -lt 4 ] || \
     [ "$GCC_VERSION_MAJOR" -eq 13 -a "$GCC_VERSION_MINOR" -lt 5 ] || \
     [ "$GCC_VERSION_MAJOR" -le 12 ]; then \
-    curl -fL "https://gcc.gnu.org/git/?p=gcc.git;a=patch;h=dbe0ba6c90d53229613c7eb3f476580ae1b9aae1" | patch -p1; \
+    curl -fL "https://gcc.gnu.org/git/?p=gcc.git;a=patch;h=dbe0ba6c90d53229613c7eb3f476580ae1b9aae1" --connect-timeout 30 | patch -p1; \
   fi; \
 # [PATCH] libgomp: Fix GCC build after glibc@cd748a6
 # https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=9c9d3aef2f66625d9cb03ef4baee10ed6648e681
@@ -164,7 +167,7 @@ RUN set -ex; \
     [ "$GCC_VERSION_MAJOR" -eq 14 -a "$GCC_VERSION_MINOR" -lt 4 ] || \
     [ "$GCC_VERSION_MAJOR" -eq 13 -a "$GCC_VERSION_MINOR" -lt 5 ] || \
     [ "$GCC_VERSION_MAJOR" -le 12 ]; then \
-    curl -fL "https://gcc.gnu.org/git/?p=gcc.git;a=patch;h=9c9d3aef2f66625d9cb03ef4baee10ed6648e681" | patch -p1; \
+    curl -fL "https://gcc.gnu.org/git/?p=gcc.git;a=patch;h=9c9d3aef2f66625d9cb03ef4baee10ed6648e681" --connect-timeout 30 | patch -p1; \
   fi; \
   \
   dir="$(mktemp -d)"; \
