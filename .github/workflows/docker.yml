@@ -46,7 +46,7 @@ jobs:
           - bionic
           - xenial
     name: Build ${{ matrix.gcc-version }} - ${{ matrix.base-image-tag }}
-    uses: ./.github/workflows/docker-build.yml
+    uses: $/.github/workflows/docker-build.yml
     secrets:
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
     permissions:
