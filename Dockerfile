@@ -149,7 +149,7 @@ RUN set -ex; \
     [ "$GCC_VERSION_MAJOR" -eq 14 -a "$GCC_VERSION_MINOR" -lt 4 ] || \
     [ "$GCC_VERSION_MAJOR" -eq 13 -a "$GCC_VERSION_MINOR" -lt 5 ] || \
     [ "$GCC_VERSION_MAJOR" -eq 12 ]; then \
-    curl -fL "https://github.com/gcc-mirror/gcc/commit/1789c57dc97ea2f9819ef89e28bf17208b6208e7.patch" --connect-timeout 30 | patch -p1; \
+    patch -p1 < patches/upstream/12.5.0/libsanitizer-glibc-2.42.patch; \
   fi; \
 # [sanitizer_common] Remove reference to obsolete termio ioctls (#138822)
 # https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=dbe0ba6c90d53229613c7eb3f476580ae1b9aae1
@@ -159,7 +159,7 @@ RUN set -ex; \
     [ "$GCC_VERSION_MAJOR" -eq 14 -a "$GCC_VERSION_MINOR" -lt 4 ] || \
     [ "$GCC_VERSION_MAJOR" -eq 13 -a "$GCC_VERSION_MINOR" -lt 5 ] || \
     [ "$GCC_VERSION_MAJOR" -le 12 ]; then \
-    curl -fL "https://github.com/gcc-mirror/gcc/commit/dbe0ba6c90d53229613c7eb3f476580ae1b9aae1.patch" --connect-timeout 30 | patch -p1; \
+    patch -p1 < patches/upstream/10.5.0/libsanitizer-termio-ioctls.patch; \
   fi; \
 # [PATCH] libgomp: Fix GCC build after glibc@cd748a6
 # https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=9c9d3aef2f66625d9cb03ef4baee10ed6648e681
@@ -167,7 +167,7 @@ RUN set -ex; \
     [ "$GCC_VERSION_MAJOR" -eq 14 -a "$GCC_VERSION_MINOR" -lt 4 ] || \
     [ "$GCC_VERSION_MAJOR" -eq 13 -a "$GCC_VERSION_MINOR" -lt 5 ] || \
     [ "$GCC_VERSION_MAJOR" -le 12 ]; then \
-    curl -fL "https://github.com/gcc-mirror/gcc/commit/9c9d3aef2f66625d9cb03ef4baee10ed6648e681.patch" --connect-timeout 30 | patch -p1; \
+    patch -p1 < patches/upstream/9.5.0/libgomp-glibc-2.43.patch; \
   fi; \
   \
   dir="$(mktemp -d)"; \
