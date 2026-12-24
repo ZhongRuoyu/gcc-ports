@@ -137,7 +137,7 @@ RUN set -ex; \
   elif [ "$GCC_VERSION_MAJOR" -eq 12 ]; then \
     patch -p1 < patches/backports/12.5.0/libsanitizer-remove-crypt-and-crypt_r-interceptors.patch; \
   elif [ "$GCC_VERSION_MAJOR" -eq 13 ]; then \
-    patch -p1 < patches/backports/13.4.0/libsanitizer-remove-crypt-and-crypt_r-interceptors.patch; \
+    patch -p1 < patches/backports/13.5.0/libsanitizer-remove-crypt-and-crypt_r-interceptors.patch; \
   fi; \
 # libsanitizer: Fix build with glibc 2.42
 # https://gcc.gnu.org/git/?p=gcc.git;a=commit;h=1789c57dc97ea2f9819ef89e28bf17208b6208e7

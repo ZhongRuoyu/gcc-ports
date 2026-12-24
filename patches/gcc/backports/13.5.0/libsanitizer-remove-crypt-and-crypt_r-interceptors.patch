@@ -67,10 +67,10 @@ index 8307b1ec28bfc3151fc2e14b206f978e9cf05f0d..d50166ee6ce089c025309dad31db8840
  #define SANITIZER_INTERCEPT_GETRANDOM \
    ((SI_LINUX && __GLIBC_PREREQ(2, 25)) || SI_FREEBSD)
 diff --git a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cpp b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cpp
-index c85cf1626a75b1b0d43fc6f3026e3b87fb6bcb15..bcbd143d19de2f81ccc4df26f2361fb71ccd0226 100644
+index 960a62e5a1d3587bccfba20c990048663ce044c6..6b2f6886dc683f85ea8516dceb81e19c47e2750a 100644
 --- a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cpp
 +++ b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.cpp
-@@ -176,10 +176,6 @@ typedef struct user_fpregs elf_fpregset_t;
+@@ -175,10 +175,6 @@ typedef struct user_fpregs elf_fpregset_t;
  #  include "sanitizer_platform_interceptors.h"
  #  include "sanitizer_platform_limits_posix.h"
  
@@ -81,7 +81,7 @@ index c85cf1626a75b1b0d43fc6f3026e3b87fb6bcb15..bcbd143d19de2f81ccc4df26f2361fb7
  namespace __sanitizer {
    unsigned struct_utsname_sz = sizeof(struct utsname);
    unsigned struct_stat_sz = sizeof(struct stat);
-@@ -283,10 +279,6 @@ namespace __sanitizer {
+@@ -282,10 +278,6 @@ namespace __sanitizer {
    unsigned struct_statvfs64_sz = sizeof(struct statvfs64);
  #endif // SANITIZER_LINUX && !SANITIZER_ANDROID
  
@@ -93,7 +93,7 @@ index c85cf1626a75b1b0d43fc6f3026e3b87fb6bcb15..bcbd143d19de2f81ccc4df26f2361fb7
    unsigned struct_timex_sz = sizeof(struct timex);
    unsigned struct_msqid_ds_sz = sizeof(struct msqid_ds);
 diff --git a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
-index 44dd3d9e22d1c6e748b1af4c6aaac865e8d45ed9..29ebb304a9baaf8c0f771775e1281cf65515ea97 100644
+index 70ea7e3c1bc235b32c6a4b6737d83019809bfb7e..c639979748e5c06655af18fd9f57a88c04e7fd26 100644
 --- a/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
 +++ b/libsanitizer/sanitizer_common/sanitizer_platform_limits_posix.h
 @@ -319,7 +319,6 @@ extern unsigned struct_msqid_ds_sz;
