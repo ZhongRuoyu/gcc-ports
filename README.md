@@ -9,7 +9,7 @@ newer toolchains to be built on specific systems for distribution purposes.
 The ports are available as Docker images at
 [Docker Hub](https://hub.docker.com/r/zhongruoyu/gcc-ports) and
 [GitHub Container Registry](https://ghcr.io/zhongruoyu/gcc-ports).
-They are modified from, and remain compatible with, Docker's
+They are derived from Docker's
 [official images](https://github.com/docker-library/gcc) (under
 [GPL-3.0 License](https://github.com/docker-library/gcc/blob/master/LICENSE)).
 They also come with the latest release of
@@ -46,6 +46,40 @@ The following Debian/Ubuntu releases are available:
 | Ubuntu 20.04 (Focal Fossa)      | `focal`                      |
 | Ubuntu 18.04 (Bionic Beaver)    | `bionic`                     |
 | Ubuntu 16.04 (Xenial Xerus)     | `xenial`                     |
+
+## Runtime libraries
+
+These images leave the system's dynamic linker configuration unchanged.
+Giving the bundled GCC runtime libraries precedence over the system libraries
+can break system packages when an older GCC release is installed on a newer
+distribution.
+
+By default, `g++` links against the bundled `libstdc++` without embedding
+its path in the executable.
+When using a newer GCC release on an older distribution, executables may
+fail to run if the system's `libstdc++` lacks the required `GLIBCXX_*`
+symbol versions.
+
+If you plan to distribute the binary, it is recommended to set `LD_LIBRARY_PATH`
+only for the command that runs it in the container.
+This lets you test the binary with the bundled runtime libraries.
+
+```sh
+libdir=$(dirname "$(realpath "$(g++ -print-file-name=libstdc++.so)")")
+LD_LIBRARY_PATH="$libdir${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ./a.out
+```
+
+The target systems still need to provide compatible runtime libraries.
+
+If the binary will only run in the container, you can use the `-rpath` linker
+option to embed the absolute library path in the binary.
+This lets you run it without setting `LD_LIBRARY_PATH` each time.
+For build systems that honor `LDFLAGS`, set it before configuring the build.
+
+```sh
+libdir=$(dirname "$(realpath "$(g++ -print-file-name=libstdc++.so)")")
+export LDFLAGS="${LDFLAGS:+$LDFLAGS }-Wl,-rpath,$libdir"
+```
 
 ## License
 
